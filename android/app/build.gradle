@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'et.onebirr'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'et.onebirr'
+        minSdk 26
+        targetSdk 36
+        versionCode 6
+        versionName '0.6'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/dashboard')
+}
+def bundleDashboard = tasks.register('bundleDashboard', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html','app.js','language.js','coins.js','style.css',
+                'lion-mark.svg','lion.png','scales.png'
+    }
+    into layout.buildDirectory.dir('generated/dashboard')
+}
+tasks.named('preBuild').configure { dependsOn bundleDashboard }

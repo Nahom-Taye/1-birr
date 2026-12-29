@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 Birr — Money Tracker</title>
+<link rel="icon" href="lion-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="intro" aria-hidden="true"><img src="lion-mark.svg" width="98" height="98" alt=""><strong data-t>1 Birr</strong></div>
+<header><nav>
+<div class="brand"><img src="lion-mark.svg" width="44" height="44" alt=""><span data-t>1 Birr</span></div>
+<div class="tools"><div class="langs"><button id="en" lang="en">EN</button><button id="am" lang="am">አማርኛ</button></div></div>
+</nav></header>
+<main>
+<div class="ledgers" role="group" aria-label="Ledger"><button id="personal" aria-pressed="true" data-t>My records</button><button id="example" aria-pressed="false" data-t>Sample data</button></div>
+<p id="storageNotice" role="alert" hidden></p>
+<div class="row title"><h1 data-t>Overview</h1><div class="tools"><select id="period" aria-label="Period"></select><button id="add" class="primary"><span aria-hidden="true">＋</span> <span data-t>Add transaction</span></button></div></div>
+<section class="hero">
+<div class="balance"><div class="caption"><span id="netLabel" data-t>Net balance</span> <b id="unit" data-t>ETB</b></div><div class="amount" aria-live="polite" id="net"></div><small id="count"></small></div>
+<canvas id="coins" width="960" height="540" aria-hidden="true"></canvas>
+<div class="flows">
+<div><i>↙</i><div><small data-t>Income</small><b id="inc"></b></div></div>
+<div><i>↗</i><div><small data-t>Expenses</small><b id="exp"></b></div></div>
+</div>
+</section>
+
+<div class="grid">
+<section class="ledger"><div class="row"><h2 data-t>Transactions</h2><div class="tools"><button id="restore" hidden data-t>Reset sample</button></div></div>
+<div class="searchbar"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search transactions" placeholder="Search records"></div><div id="list"></div></section>
+<section class="report"><h2 data-t>Spending breakdown</h2><div class="ratio"><b id="pct"></b><small id="pctLabel"></small></div><div id="circle" aria-hidden="true"></div><div id="legend"></div></section>
+</div>
+<footer id="status"></footer>
+</main>
+<dialog class="sheet" id="choiceSheet" aria-labelledby="choiceHeading">
+<div class="row"><h2 id="choiceHeading"></h2><button data-close aria-label="Close">&#215;</button></div>
+<div id="choices"></div></dialog>
+<dialog id="entry"><form id="edit"><div class="row"><h2 id="heading"></h2><button type="button" aria-label="Close" data-close>×</button></div>
+<label><span data-t>Type</span><select id="type"><option value="Expense" data-t>Expense</option><option value="Income" data-t>Income</option></select></label>
+<label><span data-t>Amount (ETB)</span><input id="amount" type="number" min=".01" max="999999999.99" step=".01" required placeholder="0.00"></label>
+<label><span data-t>Description</span><input id="description" maxlength="100" required placeholder="e.g. Coffee with friends"></label>
+<label><span data-t>Category</span><input id="category" required list="categories" maxlength="50"><datalist id="categories"></datalist></label>
+<label><span data-t>Date</span><input id="date" type="date" required min="1900-01-01" max="9999-12-31"></label>
+<div class="row"><button type="button" id="remove" data-t>Delete</button><button class="primary" data-t>Save transaction</button></div><p id="editError" role="alert"></p></form></dialog>
+<dialog id="confirmDialog"><form method="dialog"><h2 id="question"></h2>
+<div class="row"><button value="cancel" data-t>Cancel</button><button class="primary" value="yes" id="accept"></button></div></form></dialog>
+<script src="language.js"></script><script src="coins.js"></script><script src="app.js"></script>
+</body></html>
